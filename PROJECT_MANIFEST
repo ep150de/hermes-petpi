@@ -1,0 +1,59 @@
+# hermes-petpi — Project Manifest
+# This file describes the project metadata, dependencies, and entry points
+
+[manifest]
+name = hermes-petpi
+version = 0.1.0
+description = Voice-controlled Hermes Agent companion for Raspberry Pi Zero with animated pet UI
+author = Alex (hermes-agent contributor)
+license = MIT
+homepage = https://github.com/hermes-agent/hermes-petpi
+repository = https://github.com/hermes-agent/hermes-petpi
+
+[hardware]
+platform = raspberry-pi-zero-w
+display = PiSugar WhisPlay (1.54" LCD 240x240)
+input = Push-to-talk button
+audio = MEMS mic + 1W speaker
+power = PiSugar battery (optional)
+
+[runtime]
+python = >=3.11
+os = raspberry-pi-os-bookworm
+
+[dependencies]
+python = numpy, Pillow, requests, python-dotenv
+system = alsa-utils, i2c-tools
+
+[services]
+type = systemd
+unit = hermes-petpi.service
+autostart = true
+restart = on-failure
+
+[integration]
+backend = hermes-agent
+api = openai-compatible/v1/chat/completions (streaming)
+stt = openai/whisper (gpt-4o-mini-transcribe)
+tts = openai/tts (tts-1)
+
+[features]
+pet-themes = hermes-messenger, kiki-friend, mira-cat
+customizable-colors = true
+conversation-memory = 5 exchanges
+tts-sync = true (RMS-driven mouth shapes)
+display-sleep = configurable timeout
+clock-idle-screen = true
+battery-wifi-status = true
+
+[known-issues]
+- Requires PiSugar WhisPlay driver at /home/pi/Whisplay/Driver/
+- Hermes Agent must expose streaming chat endpoint
+- TTS requires internet (OpenAI API)
+- STT defaults to OpenAI; local whisper.cpp not yet supported
+
+[roadmap]
+v0.2 = local Whisper (whisper.cpp or faster-whisper)
+v0.3 = gesture support (shake, double-tap)
+v0.4 = multiple pet sprite upload (user themes)
+v0.5 = Wi-Fi provisioning mode

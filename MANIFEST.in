@@ -1,0 +1,9 @@
+include README.md DESIGN.md PET_SPRITE_DESIGN.md QUICKSTART.md
+include .env.example
+include hermes-petpi.service
+include sync.sh
+include Makefile
+include pyproject.toml
+recursive-exclude * __pycache__
+recursive-exclude * .pyc
+global-exclude *.py[cod] __pycache__ *.so .DS_Store

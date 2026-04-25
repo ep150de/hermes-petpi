@@ -1,0 +1,53 @@
+[project]
+name = "hermes-petpi"
+version = "0.1.0"
+description = "Voice-controlled Hermes Agent companion for Raspberry Pi Zero + PiSugar WhisPlay board"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Alex (hermes-agent contributor)", email = "alex@hermes.ai"}
+]
+keywords = ["raspberry-pi", "voice-assistant", "hermes-agent", "hardware", "pet-ui"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: System :: Hardware :: Hardware Drivers",
+]
+
+dependencies = [
+    "numpy",
+    "Pillow",
+    "requests",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pyright",
+    "black",
+]
+
+[project.urls]
+Homepage = "https://github.com/hermes-agent/hermes-petpi"
+Repository = "https://github.com/hermes-agent/hermes-petpi"
+Documentation = "https://github.com/hermes-agent/hermes-petpi#readme"
+
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["."]
+package-data = {"" = ["*.service", "*.sh", "*.md", ".env.example"]}
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pyright]
+include = ["main.py", "display.py", "config.py", "hermes_client.py", "transcribe_openai.py", "tts_openai.py", "record_audio.py", "button_ptt.py"]
